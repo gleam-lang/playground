@@ -356,12 +356,6 @@ fn home_page(gleam_version: String) -> Html {
     html_meta([#("name", "description"), #("content", meta_description)]),
     // Links
     html_link("shortcut icon", "https://gleam.run/images/lucy/lucy.svg"),
-    // Scripts
-    html_script(
-      "https://plausible.io/js/script.js",
-      ScriptOptions(defer: True, module: False),
-      [#("data-domain", "playground.gleam.run")],
-    ),
     // Stylesheets
     ..{
       list.flatten([
@@ -379,6 +373,11 @@ fn home_page(gleam_version: String) -> Html {
       htmb.dangerous_unescaped_fragment(string_tree.from_string(hello_joe)),
     ]),
     html_script("index.js", ScriptOptions(module: True, defer: False), []),
+    html_script(
+      "https://plausible.io/js/script.js",
+      ScriptOptions(defer: True, module: False),
+      [#("data-domain", "playground.gleam.run")],
+    ),
   ]
 
   let body_content = [
