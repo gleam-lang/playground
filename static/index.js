@@ -174,6 +174,26 @@ function showResult(result) {
 }
 
 editor.onUpdate(debounce(compile, 200));
+editor.handleSelfClosingCharacters = (e) => handleSelfClosingCharacters(e);
+
+/**
+ * Replaces CodeFlask's handling of "self-closing characters" in order to prevent
+ * angle brackets from being closed. Angle brackets are used in the form of arrows
+ * in the Gleam language. No need to close them.
+ *
+ * See also CodeFlask.handleSelfClosingCharacters(e)
+ */
+function handleSelfClosingCharacters(e) {
+  const openChars = ["(", "[", "{", "'", '"'];
+  const closeChars = [")", "]", "}", "'", '"'];
+  const key = e.key;
+
+  if (!openChars.includes(key) && !closeChars.includes(key)) {
+    return;
+  } else {
+    editor.closeCharacter(key);
+  }
+}
 
 /**
  * Hashed object format:
