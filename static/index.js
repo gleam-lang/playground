@@ -85,7 +85,7 @@ function highlightEchoPath(content) {
 function highlightOutput(target, childClassName) {
   // Disable annoying warnings from hljs
   const warn = console.warn;
-  console.warn = () => {};
+  console.warn = () => { };
   target.querySelectorAll(`.${childClassName}`).forEach((element) => {
     hljs.highlightElement(element);
   });
@@ -149,14 +149,14 @@ function showResult(result) {
     appendCode(outputEl, result.log, "log");
   }
   if (result.error) {
-	const lines = [...result.error.matchAll(/\.gleam:(\d+)/gi)].map(
-	  (x) => x[1],
-	);
-	for (const line of lines) {
-	  document
-		.querySelector(`.codeflask__lines__line:nth-of-type(${line})`)
-		.classList.add("line_has_error");
-	}
+    const lines = [...result.error.matchAll(/\.gleam:(\d+)/gi)].map(
+      (x) => x[1],
+    );
+    for (const line of lines) {
+      document
+        .querySelector(`.codeflask__lines__line:nth-of-type(${line})`)
+        .classList.add("line_has_error");
+    }
     appendCode(outputEl, result.error, "error");
   }
   if (result.js) {
@@ -177,9 +177,8 @@ editor.onUpdate(debounce(compile, 200));
 editor.handleSelfClosingCharacters = (e) => handleSelfClosingCharacters(e);
 
 /**
- * Replaces CodeFlask's handling of "self-closing characters" in order to prevent
- * angle brackets from being closed. Angle brackets are used in the form of arrows
- * in the Gleam language. No need to close them.
+ * Replaces CodeFlask's handling of "self-closing characters" in order to
+ * prevent `<` (used for `<-`, `<.` and `<`) from auto-inserting `>`.
  *
  * See also CodeFlask.handleSelfClosingCharacters(e)
  */
